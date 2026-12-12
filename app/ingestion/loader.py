@@ -1,3 +1,4 @@
+# read files of various formats and return their content as text
 
 from pathlib import Path
 

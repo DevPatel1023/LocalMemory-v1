@@ -26,5 +26,5 @@ flowchart TD
 
 
 # Limitation 
-## Pdf can't scan images 
+- Pdf can't scan images 
 

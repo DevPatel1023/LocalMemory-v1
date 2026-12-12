@@ -1,0 +1,46 @@
+# spilt documents into chunks of text with a specified chunk size and overlap
+
+from config import chunk_size, overlap
+
+def chunk_text(text, chunk_size= chunk_size, overlap = overlap) -> list: 
+    
+    chunks = list()
+    start = 0
+    end = chunk_size
+    step = chunk_size - overlap
+
+    # step 1 : break down the text into chunks of specified size 
+
+    if chunk_size <= 0:
+        raise ValueError("Chunk size must be positive")
+
+    # overlap is zero or negative, treat it as no overlap
+    if overlap < 0 or overlap >= chunk_size:
+        raise ValueError("Invalid Overlap Value.")
+    
+
+     # check if the string is empty
+    if len(text) == 0:
+        return chunks
+    
+    # Handle text smaller than or equal to chunk size
+    if len(text) <= chunk_size:
+        chunks.append(text)
+        return chunks
+
+    
+    # text longer than chunk size
+    while start < len(text):
+
+        if(end > len(text)):
+           end = len(text)
+
+        # append the chunk to the list of chunks
+        chunks.append(text[start:end])
+
+        # update start and end for the next chunk
+        start += step
+        end = start + chunk_size
+
+
+    return chunks
