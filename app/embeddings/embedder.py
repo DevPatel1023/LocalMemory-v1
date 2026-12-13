@@ -6,7 +6,7 @@ import numpy as np
 # Load the pre-trained model for generating embeddings
 embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
 
-def embedder(chunks) -> np.ndarray:
+def generate_embedder(chunks) -> np.ndarray:
 
     # Generate embeddings for the chunks of text
     embeddings = embedding_model.encode(
@@ -18,3 +18,5 @@ def embedder(chunks) -> np.ndarray:
     # output the embeddings as a list of lists vector representation of the input text chunks
 
     return embeddings
+    
+    
