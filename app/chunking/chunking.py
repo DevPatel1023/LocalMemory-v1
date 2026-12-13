@@ -1,15 +1,20 @@
 # spilt documents into chunks of text with a specified chunk size and overlap
 
-from config import chunk_size, overlap
+from config import chunk_size as DEFAULT_CHUNK_SIZE, overlap as DEFAULT_OVERLAP
 
-def chunk_text(text, chunk_size= chunk_size, overlap = overlap) -> list: 
+def chunk_text(text, chunk_size= None, overlap = None) -> list: 
+
+    if chunk_size is None:
+        chunk_size = DEFAULT_CHUNK_SIZE
+    if overlap is None:
+        overlap = DEFAULT_OVERLAP
     
     chunks = list()
     start = 0
     end = chunk_size
     step = chunk_size - overlap
 
-    # step 1 : break down the text into chunks of specified size 
+    # break down the text into chunks of specified size 
 
     if chunk_size <= 0:
         raise ValueError("Chunk size must be positive")
