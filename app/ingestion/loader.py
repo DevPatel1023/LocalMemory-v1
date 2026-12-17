@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from . import (
+from .extractors import (
     text,
     pdf,
     word,
