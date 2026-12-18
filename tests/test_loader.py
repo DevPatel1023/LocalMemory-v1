@@ -1,19 +1,17 @@
-# import pytest
+import pytest
 from pathlib import Path
 from app.ingestion.loader import read_file
 
-# @pytest.mark.parametrize("filename",[
-#     "sample.txt",
-#     "sample.md",
-#     "sample.pdf",
-#     "sample.docx",
-#     "sample.pptx",
-#     "sample.xlsx"
-# ])
-# def test_read_file(filename):
-
-def test_read_file():
-    file_path = Path("tests/test_files/docdev.docx")
+@pytest.mark.parametrize("filename",[
+    "./tests/test_files/sample.txt",
+    "./tests/test_files/sample.md",
+    "./tests/test_files/sample.pdf",
+    "./tests/test_files/sample.docx",
+    "./tests/test_files/sample.pptx",
+    "./tests/test_files/sample.xlsx"
+])
+def test_read_file(filename):
+    file_path = filename
 
     result = read_file(file_path)
 
