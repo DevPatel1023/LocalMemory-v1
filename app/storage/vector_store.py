@@ -16,10 +16,11 @@ from pathlib import Path
 import numpy as np
 import uuid
 
-# Initialize the ChromaDB client
-chorma_client = chromadb.PersistentClient(
-    path = "./data/chorma_db"
-)
+def get_chormaDB_client():
+    # Initialize the ChromaDB client
+    return chromadb.PersistentClient(
+        path = "./data/chorma_db"   
+    )
 
 # collection name
 COLLECTION_NAME = "localmemory_collection_documents"
@@ -31,7 +32,7 @@ def store_embeddings_in_chromaDB(chunks: list[str], embeddings: np.ndarray, file
     file_name = file_path.name 
 
     # validate inputs
-    if not chunks or not embeddings.size == 0:
+    if not chunks or embeddings.size == 0:
         return {
             "success": False,
             "message": "Chunks or embeddings are empty. Cannot store in ChromaDB.",
@@ -43,10 +44,10 @@ def store_embeddings_in_chromaDB(chunks: list[str], embeddings: np.ndarray, file
 
 
     # get or create a collection in chormadb to store the embeddings
-    collection = chorma_client.get_or_create_collection(name= COLLECTION_NAME)
+    collection = get_chormaDB_client().get_or_create_collection(name= COLLECTION_NAME)
 
     
-    document_id = str(uuid.uuidd4())  # Generate a unique ID for the document
+    document_id = str(uuid.uuid4())  # Generate a unique ID for the document
 
      # unique id store as string in collection
     ids = [
@@ -65,8 +66,8 @@ def store_embeddings_in_chromaDB(chunks: list[str], embeddings: np.ndarray, file
     collection.add(
         ids = ids, # store the unique id for each chunk
         documents = chunks, # store the document chunk
-        embeddings = embeddings.tolist, # store the corresponding embedding
-         metadata = metadatas
+        embeddings = embeddings.tolist(), # store the corresponding embedding
+        metadatas = metadatas
         )
 
     # checking size of collection is same as embeddings and chunks

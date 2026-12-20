@@ -1,6 +1,6 @@
 # spilt documents into chunks of text with a specified chunk size and overlap
 
-from config import chunk_size as DEFAULT_CHUNK_SIZE, overlap as DEFAULT_OVERLAP
+from .config import chunk_size as DEFAULT_CHUNK_SIZE, overlap as DEFAULT_OVERLAP
 
 def chunk_text(text, chunk_size= None, overlap = None) -> list: 
 
@@ -37,15 +37,16 @@ def chunk_text(text, chunk_size= None, overlap = None) -> list:
     # text longer than chunk size
     while start < len(text):
 
-        if(end > len(text)):
-           end = len(text)
+        end = min(start + chunk_size , len(text))
 
         # append the chunk to the list of chunks
         chunks.append(text[start:end])
 
         # update start and end for the next chunk
+        if end == len(text):
+            break
+
         start += step
-        end = start + chunk_size
 
 
     return chunks
