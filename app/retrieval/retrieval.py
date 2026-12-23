@@ -36,3 +36,4 @@ def semantic_retrieval(user_query):
     )
 
     return result
+
